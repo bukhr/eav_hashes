@@ -1,12 +1,12 @@
-require 'active_support/configurable'
-
 module ActiveRecord
   module EavHashes
 
     class Configuration
-      include ActiveSupport::Configurable
+      attr_accessor :permitted_classes
 
-      config_accessor(:permitted_classes) { [] }
+      def initialize
+        @permitted_classes = []
+      end
     end
 
     def self.configuration
